@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Giải phẫu và Lâm sàng Tủy sống</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #073B4C;
+        }
+        .chart-container {
+            position: relative;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+            width: 100%;
+            max-width: 500px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+        .flowchart-node {
+            border: 2px solid;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            min-width: 120px;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .flowchart-node:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .flowchart-arrow {
+            font-size: 2rem;
+            line-height: 1;
+            color: #118AB2;
+        }
+        .section-card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s;
+        }
+        .section-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-card {
+             background: linear-gradient(135deg, #118ab2, #06d6a0);
+             color: white;
+             padding: 1.5rem;
+             border-radius: 1rem;
+             text-align: center;
+             box-shadow: 0 10px 20px rgba(6, 214, 160, 0.3);
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.9; }
+        }
+        .pulse-animation {
+            animation: pulse 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-7xl font-black text-[#073B4C] tracking-tight">TỦY SỐNG</h1>
+            <p class="text-xl md:text-2xl text-[#118AB2] mt-3">Siêu Xa lộ Thông tin của Cơ thể</p>
+        </header>
+
+        <main>
+            <section id="overview" class="mb-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <div class="stat-card">
+                        <p class="text-7xl font-bold">31</p>
+                        <p class="text-lg font-semibold mt-2">Đôi Dây Thần kinh Sống</p>
+                        <p class="text-sm opacity-80 mt-1">Cầu nối giữa não bộ và toàn bộ cơ thể.</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-7xl font-bold">~45<span class="text-5xl">cm</span></p>
+                        <p class="text-lg font-semibold mt-2">Chiều dài Trung bình</p>
+                        <p class="text-sm opacity-80 mt-1">Ngắn hơn cột sống, kết thúc ở mức TL1-TL2.</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="text-7xl font-bold">2/3</span>
+                        <p class="text-lg font-semibold mt-2">Vùng cấp máu bởi ĐM Tủy Trước</p>
+                        <p class="text-sm opacity-80 mt-1">Tầm quan trọng của một động mạch duy nhất.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="anatomy" class="mb-16 section-card">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#073B4C]">🗺️ Bản đồ Giải phẫu Tủy sống</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Tủy sống được chia thành các đoạn, với hai vùng phình to để chi phối cho các chi. Sự phát triển không đồng đều giữa tủy sống và cột sống tạo ra cấu trúc "đuôi ngựa" đặc trưng.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="w-full max-w-xs">
+                            <div class="bg-[#06D6A0] bg-opacity-20 p-3 rounded-t-lg text-center font-semibold text-[#073B4C]">Phình Cổ (C4-N1)</div>
+                            <div class="bg-gray-200 h-24 w-full"></div>
+                            <div class="bg-[#FFD166] bg-opacity-30 p-3 text-center font-semibold text-[#073B4C]">Đoạn Ngực</div>
+                            <div class="bg-gray-200 h-24 w-full"></div>
+                            <div class="bg-[#06D6A0] bg-opacity-20 p-3 text-center font-semibold text-[#073B4C]">Phình Thắt lưng-Cùng (TL1-Cg3)</div>
+                            <div class="bg-gray-200 h-16 w-full flex items-center justify-center font-bold text-sm">Nón Tủy</div>
+                            <div class="bg-[#FFD166] bg-opacity-30 p-3 rounded-b-lg text-center font-semibold text-[#073B4C]">Đuôi Ngựa ↓</div>
+                        </div>
+                         <p class="text-center text-sm text-gray-500 mt-4">Sơ đồ cấu trúc dọc của tủy sống, cho thấy các đoạn phình và phần tận cùng.</p>
+                    </div>
+                    <div>
+                        <div class="chart-container">
+                            <canvas id="spinalNervesChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-gray-500 mt-4">Biểu đồ so sánh số lượng các đôi dây thần kinh sống ở mỗi đoạn. Đoạn ngực có số lượng nhiều nhất.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cross-section" class="mb-16 section-card">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#073B4C]">🔬 Lát cắt Ngang: Trung tâm Xử lý</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Chất xám hình cánh bướm ở trung tâm chứa thân các nơ-ron, được bao quanh bởi chất trắng chứa các sợi trục tạo nên các đường dẫn truyền thần kinh.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="relative w-full max-w-sm mx-auto aspect-square">
+                        <div class="absolute inset-0 bg-gray-100 rounded-full"></div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 h-2/3 pulse-animation">
+                             <div class="absolute top-1/2 -translate-y-1/2 left-0 w-full h-1/3 bg-[#073B4C] rounded-md"></div>
+                             <div class="absolute left-1/2 -translate-x-1/2 top-0 w-1/3 h-full bg-[#073B4C] rounded-md"></div>
+                        </div>
+                        <div class="absolute top-2 left-1/2 -translate-x-1/2 text-xs bg-white px-2 py-1 rounded-full shadow">Thừng Sau</div>
+                        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs bg-white px-2 py-1 rounded-full shadow">Thừng Trước</div>
+                        <div class="absolute top-1/2 -translate-y-1/2 left-2 text-xs bg-white px-2 py-1 rounded-full shadow">Thừng Bên (P)</div>
+                        <div class="absolute top-1/2 -translate-y-1/2 right-2 text-xs bg-white px-2 py-1 rounded-full shadow">Thừng Bên (T)</div>
+                        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 text-white text-xs font-bold">Sừng Sau</div>
+                        <div class="absolute bottom-1/4 left-1/2 -translate-x-1/2 text-white text-xs font-bold">Sừng Trước</div>
+                    </div>
+                    <div>
+                        <div class="chart-container">
+                            <canvas id="matterRatioChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-gray-500 mt-4">Tỷ lệ chất trắng/chất xám thay đổi theo từng đoạn tủy, phản ánh chức năng của từng vùng.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pathways" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#073B4C]">🧠 Các Đại lộ Thần kinh</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="section-card">
+                        <h3 class="text-2xl font-bold text-center text-[#118AB2] mb-4">Đường Cảm giác (Đi lên)</h3>
+                        <p class="text-center text-gray-600 mb-6">Hai hệ thống chính truyền tín hiệu từ cơ thể lên não. Vị trí chúng bắt chéo là điểm mấu chốt trong chẩn đoán.</p>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-semibold text-lg text-center mb-2">Hệ Cột sau (Bản thể, Rung)</h4>
+                                <div class="flex flex-col items-center space-y-2">
+                                    <div class="flowchart-node border-[#06D6A0]">Ngoại vi</div>
+                                    <div class="flowchart-arrow">↓</div>
+                                    <div class="flowchart-node border-[#06D6A0]">Tủy sống (Cùng bên)</div>
+                                    <div class="flowchart-arrow">↓</div>
+                                    <div class="flowchart-node border-[#06D6A0] bg-[#FFD166] font-bold">Hành não (BẮT CHÉO)</div>
+                                    <div class="flowchart-arrow">↓</div>
+                                    <div class="flowchart-node border-[#06D6A0]">Đồi thị → Vỏ não</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg text-center mb-2">Hệ Trước-bên (Đau, Nhiệt)</h4>
+                                <div class="flex flex-col items-center space-y-2">
+                                    <div class="flowchart-node border-[#FF6B6B]">Ngoại vi</div>
+                                    <div class="flowchart-arrow">↓</div>
+                                    <div class="flowchart-node border-[#FF6B6B] bg-[#FFD166] font-bold">Tủy sống (BẮT CHÉO)</div>
+                                    <div class="flowchart-arrow">↓</div>
+                                    <div class="flowchart-node border-[#FF6B6B]">Thân não (Đối bên)</div>
+                                    <div class="flowchart-arrow">↓</div>
+                                    <div class="flowchart-node border-[#FF6B6B]">Đồi thị → Vỏ não</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <h3 class="text-2xl font-bold text-center text-[#118AB2] mb-4">Đường Vận động (Đi xuống)</h3>
+                        <p class="text-center text-gray-600 mb-6">Dải Vỏ-tủy (Tháp) là con đường chính cho vận động chủ ý, với hầu hết các sợi bắt chéo ở hành não.</p>
+                        <div class="space-y-6">
+                             <div>
+                                <h4 class="font-semibold text-lg text-center mb-2">Dải Vỏ-Tủy (Vận động chủ ý)</h4>
+                                <div class="flex flex-col items-center space-y-2">
+                                    <div class="flowchart-node border-[#118AB2]">Vỏ não vận động (UMN)</div>
+                                    <div class="flowchart-arrow">↓</div>
+                                    <div class="flowchart-node border-[#118AB2] bg-[#FFD166] font-bold">Hành não (BẮT CHÉO THÁP)</div>
+                                    <div class="flowchart-arrow">↓</div>
+                                    <div class="flowchart-node border-[#118AB2]">Tủy sống (Đối bên)</div>
+                                    <div class="flowchart-arrow">↓</div>
+                                    <div class="flowchart-node border-[#118AB2]">Cơ (qua LMN)</div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg text-center mb-2">So sánh Tổn thương UMN vs LMN</h4>
+                                <table class="w-full text-sm text-left text-gray-500">
+                                    <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                        <tr><th scope="col" class="px-3 py-2">Đặc điểm</th><th scope="col" class="px-3 py-2 bg-[#118ab2] text-white">UMN (Trên)</th><th scope="col" class="px-3 py-2 bg-[#06d6a0] text-white">LMN (Dưới)</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="bg-white border-b"><td class="px-3 py-2 font-medium">Liệt</td><td class="px-3 py-2">Liệt cứng</td><td class="px-3 py-2">Liệt mềm</td></tr>
+                                        <tr class="bg-gray-50 border-b"><td class="px-3 py-2 font-medium">Phản xạ</td><td class="px-3 py-2">Tăng</td><td class="px-3 py-2">Mất/Giảm</td></tr>
+                                        <tr class="bg-white border-b"><td class="px-3 py-2 font-medium">Teo cơ</td><td class="px-3 py-2">Chậm</td><td class="px-3 py-2">Nhanh</td></tr>
+                                        <tr class="bg-gray-50"><td class="px-3 py-2 font-medium">Babinski</td><td class="px-3 py-2">Dương tính</td><td class="px-3 py-2">Âm tính</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="clinical" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-2 text-[#073B4C]">⚕️ Góc nhìn Lâm sàng</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Hiểu rõ giải phẫu các đường dẫn truyền là chìa khóa để giải mã các triệu chứng thần kinh. Mỗi hội chứng là một câu chuyện về vị trí tổn thương.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="section-card border-t-4 border-[#FF6B6B]">
+                        <h3 class="font-bold text-xl text-center mb-4 text-[#FF6B6B]">Hội chứng Brown-Séquard</h3>
+                        <p class="text-sm text-gray-500 mb-4 text-center">Tổn thương nửa tủy sống</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><span class="font-semibold">Cùng bên:</span> Liệt vận động (cứng).</li>
+                            <li><span class="font-semibold">Cùng bên:</span> Mất cảm giác bản thể, rung.</li>
+                            <li><span class="font-semibold">Đối bên:</span> Mất cảm giác đau, nhiệt.</li>
+                        </ul>
+                    </div>
+                    <div class="section-card border-t-4 border-[#FF6B6B]">
+                        <h3 class="font-bold text-xl text-center mb-4 text-[#FF6B6B]">Hội chứng ĐM Tủy trước</h3>
+                        <p class="text-sm text-gray-500 mb-4 text-center">Tắc nghẽn 2/3 trước tủy</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Liệt vận động hai bên dưới mức tổn thương.</li>
+                            <li>Mất cảm giác đau, nhiệt hai bên.</li>
+                            <li><span class="font-semibold text-[#06D6A0]">Bảo tồn:</span> Cảm giác bản thể, rung.</li>
+                        </ul>
+                    </div>
+                    <div class="section-card border-t-4 border-[#FF6B6B]">
+                        <h3 class="font-bold text-xl text-center mb-4 text-[#FF6B6B]">Hội chứng Trung tâm tủy</h3>
+                        <p class="text-sm text-gray-500 mb-4 text-center">Tổn thương trung tâm (rỗng tủy)</p>
+                         <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Mất cảm giác đau, nhiệt hai bên kiểu "áo choàng" (tay > chân).</li>
+                            <li>Yếu cơ hai bên (tay > chân).</li>
+                            <li><span class="font-semibold text-[#06D6A0]">Bảo tồn:</span> Cảm giác thừng sau.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-12 pt-8 border-t border-gray-300">
+            <p class="text-sm font-semibold text-[#073B4C]">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+        
+        const sharedTooltipOptions = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        const spinalNervesCtx = document.getElementById('spinalNervesChart').getContext('2d');
+        new Chart(spinalNervesCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Cổ', 'Ngực', 'Thắt lưng', 'Cùng', 'Cụt'],
+                datasets: [{
+                    label: 'Số đôi dây thần kinh',
+                    data: [8, 12, 5, 5, 1],
+                    backgroundColor: ['#118AB2', '#06D6A0', '#FFD166', '#FF6B6B', '#073B4C'],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                ...sharedTooltipOptions,
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...sharedTooltipOptions.plugins,
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Phân bố các Đôi Dây thần kinh Sống',
+                        font: { size: 16, weight: 'bold' },
+                        color: '#073B4C'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#e0e0e0'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Số đôi'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        const matterRatioCtx = document.getElementById('matterRatioChart').getContext('2d');
+        new Chart(matterRatioCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Cổ', 'Ngực', 'Thắt lưng', 'Cùng'],
+                datasets: [
+                    {
+                        label: 'Chất Trắng',
+                        data: [80, 65, 40, 20],
+                        backgroundColor: '#FFD166',
+                    },
+                    {
+                        label: 'Chất Xám',
+                        data: [20, 35, 60, 80],
+                        backgroundColor: '#073B4C',
+                    }
+                ]
+            },
+            options: {
+                ...sharedTooltipOptions,
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    ...sharedTooltipOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Tỷ lệ Chất trắng vs. Chất xám (Ước tính %)',
+                        font: { size: 16, weight: 'bold' },
+                        color: '#073B4C'
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: true,
+                        grid: { display: false }
+                    },
+                    y: {
+                        stacked: true,
+                        max: 100,
+                        grid: { color: '#e0e0e0' },
+                        title: {
+                            display: true,
+                            text: 'Tỷ lệ (%)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
